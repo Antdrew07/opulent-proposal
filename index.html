@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Opulent Books — Custom Publishing System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow:  #F9C21A;
+      --yellow2: #E6B000;
+      --black:   #111111;
+      --dark:    #1E1E1E;
+      --gray:    #F4F4F4;
+      --mid:     #888888;
+      --white:   #FFFFFF;
+      --radius:  12px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--dark);
+      padding: 36px 60px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-area { display: flex; align-items: center; gap: 16px; }
+    .logo-circle {
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      border: 3px solid var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: var(--yellow);
+      letter-spacing: 1px;
+    }
+    .logo-text { color: var(--white); }
+    .logo-text span { display: block; }
+    .logo-text .top { font-size: 20px; font-weight: 800; letter-spacing: 3px; }
+    .logo-text .bot { font-size: 13px; font-weight: 400; letter-spacing: 5px; color: var(--yellow); }
+    .doc-label {
+      background: var(--yellow);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 8px 18px;
+      border-radius: 40px;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      padding: 60px 60px 70px;
+      border-bottom: 4px solid var(--yellow);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 40px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+    .hero h1 em { color: var(--yellow); font-style: normal; }
+    .hero p {
+      font-size: 17px;
+      color: #BBBBBB;
+      max-width: 640px;
+      line-height: 1.7;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 64px 60px; }
+    .section-alt { background: var(--gray); }
+    .section-dark { background: var(--dark); }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yellow2);
+      margin-bottom: 10px;
+    }
+    .section-dark .section-label { color: var(--yellow); }
+    h2 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-dark h2 { color: var(--white); }
+    .section-intro {
+      font-size: 16px;
+      color: #555;
+      max-width: 720px;
+      margin-bottom: 44px;
+      line-height: 1.75;
+    }
+    .section-dark .section-intro { color: #AAAAAA; }
+
+    /* ── PROBLEM STRIP ── */
+    .problem-strip {
+      background: var(--yellow);
+      padding: 40px 60px;
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+    }
+    .problem-strip .icon-big { font-size: 48px; flex-shrink: 0; margin-top: 4px; }
+    .problem-strip h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; color: var(--black); }
+    .problem-strip p { font-size: 15px; color: #333; line-height: 1.7; max-width: 740px; }
+
+    /* ── CARDS GRID ── */
+    .cards { display: grid; gap: 24px; }
+    .cards-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      border: 1.5px solid #E8E8E8;
+    }
+    .card-dark { background: #2A2A2A; border-color: #333; }
+    .card-highlight { border-color: var(--yellow); background: #FFFBEC; }
+    .card-new {
+      border-color: var(--yellow);
+      background: linear-gradient(135deg, #FFFBEC 0%, #FFF4C2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-new::before {
+      content: 'NEW';
+      position: absolute;
+      top: 14px; right: -8px;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 3px 18px 3px 10px;
+      border-radius: 4px 0 0 4px;
+    }
+    .icon-circle {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card-dark h3 { color: var(--white); }
+    .card p { font-size: 14px; color: #666; line-height: 1.65; }
+    .card-dark p { color: #AAA; }
+
+    /* ── INPUT SOURCES ── */
+    .input-sources {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--yellow);
+      margin-bottom: 44px;
+    }
+    .input-source {
+      padding: 32px 28px;
+      text-align: center;
+      background: var(--white);
+      border-right: 2px solid var(--yellow);
+    }
+    .input-source:last-child { border-right: none; }
+    .input-source .src-icon {
+      font-size: 38px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .input-source h4 { font-size: 16px; font-weight: 800; margin-bottom: 8px; color: var(--black); }
+    .input-source p { font-size: 13px; color: #666; line-height: 1.6; }
+    .input-source .src-badge {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+
+    /* ── STAT ROW ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1.5px solid #E8E8E8;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 44px;
+    }
+    .stat { padding: 32px 24px; text-align: center; border-right: 1.5px solid #E8E8E8; }
+    .stat:last-child { border-right: none; }
+    .stat .num { font-size: 40px; font-weight: 900; color: var(--black); line-height: 1; margin-bottom: 6px; }
+    .stat .num em { color: var(--yellow2); font-style: normal; }
+    .stat .lbl { font-size: 13px; color: #777; font-weight: 500; line-height: 1.4; }
+
+    /* ── LANGUAGE GLOBE ── */
+    .language-showcase {
+      background: var(--dark);
+      border-radius: var(--radius);
+      padding: 40px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .lang-left { flex-shrink: 0; text-align: center; }
+    .lang-globe {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px;
+      margin: 0 auto 12px;
+    }
+    .lang-left p { color: var(--white); font-weight: 700; font-size: 15px; }
+    .lang-left span { color: #AAA; font-size: 12px; }
+    .lang-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    .lang-pill {
+      background: #2A2A2A;
+      border: 1.5px solid #444;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-size: 13px;
+      color: #CCC;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .lang-pill.active {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* ── WORKFLOW ── */
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 10px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 0 12px;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -8%;
+      top: 28px;
+      width: 60%;
+      height: 2px;
+      background: var(--yellow);
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 20px;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .step h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--white); }
+    .step p  { font-size: 12px; color: #999; line-height: 1.5; }
+
+    /* ── ROI TABLE ── */
+    .roi-table { width: 100%; border-collapse: collapse; margin-top: 10px; border-radius: var(--radius); overflow: hidden; }
+    .roi-table th {
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      text-align: left;
+    }
+    .roi-table td { padding: 14px 20px; font-size: 14px; border-bottom: 1px solid #E8E8E8; vertical-align: top; }
+    .roi-table tr:nth-child(even) td { background: #FAFAFA; }
+    .roi-table .good { color: #1A7A40; font-weight: 700; }
+    .roi-table .bad  { color: #B84040; font-weight: 600; }
+    .roi-table .bold { font-weight: 700; }
+
+    /* ── FEATURE LIST ── */
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 14px; font-size: 15px; color: #444; line-height: 1.6; }
+    .feature-list .check {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── QUOTE STRIP ── */
+    .quote-strip {
+      background: var(--yellow);
+      padding: 50px 60px;
+      text-align: center;
+    }
+    .quote-strip blockquote {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.5;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+    .quote-strip cite { font-size: 14px; color: #444; font-style: normal; font-weight: 600; }
+
+    /* ── FOOTER CTA ── */
+    .footer-cta {
+      background: var(--dark);
+      padding: 70px 60px;
+      text-align: center;
+    }
+    .footer-cta h2 { font-size: 38px; font-weight: 900; color: var(--white); margin-bottom: 14px; }
+    .footer-cta h2 em { color: var(--yellow); font-style: normal; }
+    .footer-cta p { color: #AAA; font-size: 16px; margin-bottom: 36px; max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; }
+    .btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 40px;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* ── META ── */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: #F9F9F9;
+      border-top: 1px solid #E8E8E8;
+      font-size: 12px;
+      color: #AAA;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-area">
+    <div class="logo-circle">O</div>
+    <div class="logo-text">
+      <span class="top">OPULENT</span>
+      <span class="bot">BOOKS</span>
+    </div>
+  </div>
+  <div class="doc-label">Publishing System Overview</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Built Exclusively For Opulent Books</div>
+  <h1>Turn Any Content Into a<br/><em>Publish-Ready Book</em> — In Minutes</h1>
+  <p>A custom AI-powered publishing platform that takes a sermon, a Zoom call, a YouTube video, or a typed manuscript — and produces a fully formatted, professionally edited, print-ready book in any language on earth.</p>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem-strip">
+  <div class="icon-big">⏳</div>
+  <div>
+    <h3>Your Authors Have the Message. The Bottleneck Is Getting It Into Print.</h3>
+    <p>Whether an author hands you a rough transcript, a recorded interview, or a polished draft — your team still spends dozens of hours reformatting, structuring, and preparing each manuscript for publication. This system eliminates that bottleneck entirely, turning raw content into a finished book automatically, at any scale, in any language.</p>
+  </div>
+</div>
+
+<!-- INPUT SOURCES -->
+<div class="section">
+  <div class="section-label">Three Ways To Start A Book</div>
+  <h2>Any Content. Any Format. One Click to Publish.</h2>
+  <p class="section-intro">Authors don't need to be writers — they just need to have something to say. Your system accepts content three ways and handles all the rest.</p>
+
+  <div class="input-sources">
+    <div class="input-source">
+      <span class="src-icon">🎥</span>
+      <h4>YouTube Link</h4>
+      <p>Paste any YouTube video URL — a sermon series, a teaching, a course — and the system pulls the transcript, cleans it up, structures it into chapters, and formats it as a complete book.</p>
+      <span class="src-badge">Paste a URL → Get a Book</span>
+    </div>
+    <div class="input-source">
+      <span class="src-icon">🎙️</span>
+      <h4>Zoom Transcript</h4>
+      <p>Upload a Zoom call transcript or audio interview recording. The system identifies speaker flow, removes filler content, organizes the material into cohesive chapters, and produces a fully formatted manuscript.</p>
+      <span class="src-badge">Upload Transcript → Get a Book</span>
+    </div>
+    <div class="input-source">
+      <span class="src-icon">✍️</span>
+      <h4>Written Manuscript</h4>
+      <p>Authors who prefer to write can paste or type their content directly into the dashboard. The system structures, formats, and produces every page of the final book — title page to back matter.</p>
+      <span class="src-badge">Type Content → Get a Book</span>
+    </div>
+  </div>
+
+  <div class="cards cards-3">
+    <div class="card">
+      <div class="icon-circle">🤖</div>
+      <h3>AI Content Cleanup</h3>
+      <p>Raw transcripts are messy. The system automatically removes filler words, fixes grammar, smooths conversational language into clean prose, and organizes material into logical chapters — without losing the author's voice.</p>
+    </div>
+    <div class="card card-highlight">
+      <div class="icon-circle">📐</div>
+      <h3>Automatic Structure</h3>
+      <p>The AI identifies natural chapter breaks, creates chapter titles, builds the table of contents, and sequences the content logically — turning an unstructured recording or transcript into a coherent, well-organized book.</p>
+    </div>
+    <div class="card">
+      <div class="icon-circle">📖</div>
+      <h3>Full Book Output</h3>
+      <p>Every generated book includes a title page, copyright page with ISBN, table of contents, all formatted chapters, reflection and journal pages, prayer section, author bio, and back matter — completely ready for print.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LANGUAGE SECTION -->
+<div class="section section-alt">
+  <div class="section-label">Global Publishing</div>
+  <h2>Publish In Any Language On Earth</h2>
+  <p class="section-intro">Kingdom Authors have messages that cross borders. Your system doesn't limit you to one or two languages — generate a fully translated, professionally formatted edition in any language simultaneously, the moment the English version is done.</p>
+
+  <div class="language-showcase">
+    <div class="lang-left">
+      <div class="lang-globe">🌍</div>
+      <p>Any Language</p>
+      <span>100+ supported</span>
+    </div>
+    <div class="lang-flags">
+      <div class="lang-pill active">🇺🇸 English</div>
+      <div class="lang-pill active">🇪🇸 Spanish</div>
+      <div class="lang-pill">🇫🇷 French</div>
+      <div class="lang-pill">🇵🇹 Portuguese</div>
+      <div class="lang-pill">🇩🇪 German</div>
+      <div class="lang-pill">🇮🇹 Italian</div>
+      <div class="lang-pill">🇳🇬 Yoruba</div>
+      <div class="lang-pill">🇰🇷 Korean</div>
+      <div class="lang-pill">🇨🇳 Mandarin</div>
+      <div class="lang-pill">🇯🇵 Japanese</div>
+      <div class="lang-pill">🇸🇦 Arabic</div>
+      <div class="lang-pill">🇮🇳 Hindi</div>
+      <div class="lang-pill">🇷🇺 Russian</div>
+      <div class="lang-pill">🇿🇦 Zulu</div>
+      <div class="lang-pill">🇬🇭 Twi</div>
+      <div class="lang-pill" style="background:#333; border-color:#555; color:#AAA;">+ Any other</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 28px; background: var(--white); border-radius: var(--radius); padding: 28px 32px; border: 1.5px solid #E8E8E8;">
+    <p style="font-size:15px; color:#444; line-height:1.75;">When you generate a book, simply select which languages you want. The system produces every edition simultaneously — same formatting, same structure, same professional quality — in every chosen language. One book becomes a global library. Every new edition is a new revenue stream for your authors.</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section section-dark">
+  <div class="section-label">The Workflow</div>
+  <h2>From Raw Content to Print-Ready File</h2>
+  <p class="section-intro">A streamlined five-step process your team or your authors can run themselves — no technical expertise required.</p>
+
+  <div class="workflow">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Submit Content</h4>
+      <p>YouTube link, Zoom transcript, or typed manuscript — your choice</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>AI Processes</h4>
+      <p>Cleans, edits, structures, and organizes into chapters automatically</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Select Languages</h4>
+      <p>Choose one language or a dozen — generated simultaneously</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Review & Customize</h4>
+      <p>Preview, adjust chapter titles, add author details and ISBN</p>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <h4>Download & Publish</h4>
+      <p>Print-ready .docx files for every language, ready for KDP or printer</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT GETS BUILT -->
+<div class="section">
+  <div class="section-label">Every Book Includes</div>
+  <h2>A Complete, Professional Book — Every Time</h2>
+  <p class="section-intro">No matter the source content, every generated book is fully structured and formatted to trade paperback publishing standards.</p>
+
+  <div class="cards cards-2">
+    <div class="card">
+      <ul class="feature-list">
+        <li><span class="check">✓</span><span><strong>Title page</strong> — book title, subtitle, author name, publisher</span></li>
+        <li><span class="check">✓</span><span><strong>Copyright page</strong> — ISBN, year, rights, custom disclaimers</span></li>
+        <li><span class="check">✓</span><span><strong>Table of contents</strong> — numbered chapters, auto-linked</span></li>
+        <li><span class="check">✓</span><span><strong>Formatted chapters</strong> — professional typography, consistent throughout</span></li>
+        <li><span class="check">✓</span><span><strong>Running headers</strong> — book title and chapter names on every page</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="feature-list">
+        <li><span class="check">✓</span><span><strong>Activation & reflection pages</strong> — five guided questions per chapter</span></li>
+        <li><span class="check">✓</span><span><strong>Journal writing lines</strong> — lined pages for reader notes</span></li>
+        <li><span class="check">✓</span><span><strong>Prayer section</strong> — beautifully formatted closing prayer card</span></li>
+        <li><span class="check">✓</span><span><strong>Author bio page</strong> — with photo, ministry details, and links</span></li>
+        <li><span class="check">✓</span><span><strong>6×9 trade paperback format</strong> — KDP and IngramSpark ready</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ROI -->
+<div class="section section-alt">
+  <div class="section-label">Business Impact</div>
+  <h2>What This Changes For Opulent Books</h2>
+  <p class="section-intro">This system doesn't just save time — it transforms what's possible for your business. Here's the operational difference:</p>
+
+  <table class="roi-table">
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Manual Process Today</th>
+        <th>With This System</th>
+        <th>Time Saved Per Book</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Transcript to structured chapters</td>
+        <td class="bad">8–15 hours of editing</td>
+        <td class="good">Automatic — minutes</td>
+        <td class="good">~12 hours</td>
+      </tr>
+      <tr>
+        <td class="bold">Full manuscript formatting</td>
+        <td class="bad">6–10 hours</td>
+        <td class="good">Under 60 seconds</td>
+        <td class="good">~8 hours</td>
+      </tr>
+      <tr>
+        <td class="bold">Multi-language editions</td>
+        <td class="bad">15–20 hours per language</td>
+        <td class="good">Simultaneous generation</td>
+        <td class="good">~18 hours per language</td>
+      </tr>
+      <tr>
+        <td class="bold">Reflection, journal & prayer pages</td>
+        <td class="bad">2–3 hours</td>
+        <td class="good">Automatic</td>
+        <td class="good">~2.5 hours</td>
+      </tr>
+      <tr>
+        <td class="bold">Revisions for consistency</td>
+        <td class="bad">2–4 hours</td>
+        <td class="good">Zero — built-in consistency</td>
+        <td class="good">~3 hours</td>
+      </tr>
+      <tr style="background:#FFF9E0;">
+        <td class="bold" style="font-size:15px;">TOTAL PER BOOK</td>
+        <td class="bad" style="font-size:15px; font-weight:800;">30–50+ hours</td>
+        <td class="good" style="font-size:15px; font-weight:800;">Under 10 minutes</td>
+        <td class="good" style="font-size:15px; font-weight:800;">40+ hours saved</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="stat-row" style="margin-top:32px;">
+    <div class="stat">
+      <div class="num">&lt;<em>10</em>m</div>
+      <div class="lbl">Raw content to finished manuscript</div>
+    </div>
+    <div class="stat">
+      <div class="num"><em>100</em>+</div>
+      <div class="lbl">Languages available simultaneously</div>
+    </div>
+    <div class="stat">
+      <div class="num"><em>3</em></div>
+      <div class="lbl">Content input types supported</div>
+    </div>
+    <div class="stat">
+      <div class="num"><em>40</em>+</div>
+      <div class="lbl">Hours saved per book produced</div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="section section-dark">
+  <div class="section-label">The Platform</div>
+  <h2>A Dashboard Built For Your Business</h2>
+  <p class="section-intro">Fully branded to Opulent Books — your team manages every author project from intake to final deliverable in one clean, professional interface.</p>
+
+  <div class="cards cards-3">
+    <div class="card card-dark">
+      <div class="icon-circle">🔗</div>
+      <h3>Content Intake</h3>
+      <p>YouTube links, transcript uploads, and manuscript entry all handled in a single clean form. No back-and-forth with authors.</p>
+    </div>
+    <div class="card card-dark">
+      <div class="icon-circle">🌐</div>
+      <h3>Language Selector</h3>
+      <p>Click the languages you want. The system generates every edition at once and packages them for download together.</p>
+    </div>
+    <div class="card card-dark">
+      <div class="icon-circle">👁️</div>
+      <h3>Preview & Edit</h3>
+      <p>Review the AI-generated chapter structure before finalizing. Adjust titles, reorder sections, and refine content in the dashboard.</p>
+    </div>
+    <div class="card card-dark">
+      <div class="icon-circle">📚</div>
+      <h3>Project Archive</h3>
+      <p>Every book your team produces is saved — searchable, downloadable, and available to regenerate in a new language anytime.</p>
+    </div>
+    <div class="card card-dark">
+      <div class="icon-circle">👥</div>
+      <h3>Multi-User Access</h3>
+      <p>Your whole team logs in with individual accounts. Assign books, track progress, and manage the full author roster together.</p>
+    </div>
+    <div class="card card-dark">
+      <div class="icon-circle">⬇️</div>
+      <h3>Instant Download</h3>
+      <p>Print-ready .docx files for every language — formatted to trade paperback spec, ready to upload directly to KDP or IngramSpark.</p>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-strip">
+  <blockquote>"We help Kingdom Authors write and publish their first or next book — without overwhelm. This system makes that promise fully automatic."</blockquote>
+  <cite>— The Opulent Books Standard</cite>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>Ready to Scale Your<br/><em>Publishing Operation?</em></h2>
+  <p>Let's walk through a live demo of the system and map out exactly how it fits into your current workflow. No obligation — just a look at what's possible.</p>
+  <div class="cta-buttons">
+    <a class="btn" href="https://opulentbooks.net">Book a Free Demo Call</a>
+    <a class="btn btn-outline" href="https://opulentbooks.net">Visit Opulent Books</a>
+  </div>
+</div>
+
+<!-- META -->
+<div class="meta-row">
+  <span>Opulent Books — opulentbooks.net — We Help Kingdom Authors Publish Without Overwhelm</span>
+  <span>April 2026</span>
+</div>
+
+</body>
+</html>
